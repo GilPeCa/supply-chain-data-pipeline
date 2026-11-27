@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Supply chain data artifacts (keep directory structure via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+data/processed/*.db
+data/processed/*.sqlite
+data/processed/*.sqlite3
+data/processed/*.parquet
+
