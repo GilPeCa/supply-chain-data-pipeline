@@ -1,0 +1,151 @@
+{
+  "generated_at_utc": "2026-12-14 09:45:48 UTC",
+  "overall_status": "PASS",
+  "passed": 15,
+  "failed": 0,
+  "table_stats": {
+    "customers": {
+      "raw": 99441,
+      "clean": 99441
+    },
+    "sellers": {
+      "raw": 3095,
+      "clean": 3095
+    },
+    "geolocation": {
+      "raw": 1000163,
+      "clean": 19015
+    },
+    "products": {
+      "raw": 32951,
+      "clean": 32951
+    },
+    "orders": {
+      "raw": 99441,
+      "clean": 99441
+    },
+    "order_items": {
+      "raw": 112650,
+      "clean": 112650
+    },
+    "order_payments": {
+      "raw": 103886,
+      "clean": 103886
+    },
+    "order_reviews": {
+      "raw": 99224,
+      "clean": 99224
+    },
+    "fact_order_items": {
+      "raw": 112650,
+      "clean": 112650
+    }
+  },
+  "checks": [
+    {
+      "check": "customers_pk_unique",
+      "table": "customers",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "0 duplicate customer_id"
+    },
+    {
+      "check": "sellers_pk_unique",
+      "table": "sellers",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "0 duplicate seller_id"
+    },
+    {
+      "check": "products_pk_unique",
+      "table": "products",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "0 duplicate product_id"
+    },
+    {
+      "check": "orders_pk_unique",
+      "table": "orders",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "0 duplicate order_id"
+    },
+    {
+      "check": "order_items_pk_unique",
+      "table": "order_items",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "0 duplicate (order_id, order_item_id)"
+    },
+    {
+      "check": "products_positive_weight",
+      "table": "products",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "product_weight_g > 0"
+    },
+    {
+      "check": "order_items_positive_price",
+      "table": "order_items",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "price > 0"
+    },
+    {
+      "check": "order_items_non_negative_freight",
+      "table": "order_items",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "freight_value >= 0"
+    },
+    {
+      "check": "orders_non_negative_lead_time",
+      "table": "orders",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "delivery_lead_time_days >= 0"
+    },
+    {
+      "check": "payments_non_negative",
+      "table": "order_payments",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "payment_value >= 0"
+    },
+    {
+      "check": "reviews_score_1_to_5",
+      "table": "order_reviews",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "review_score in 1..5"
+    },
+    {
+      "check": "orders_fk_customers",
+      "table": "orders",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "100% valid customer_id FK"
+    },
+    {
+      "check": "items_fk_orders",
+      "table": "order_items",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "100% valid order_id FK"
+    },
+    {
+      "check": "items_fk_products",
+      "table": "order_items",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "100% valid product_id FK"
+    },
+    {
+      "check": "items_fk_sellers",
+      "table": "order_items",
+      "status": "PASS",
+      "failed_records": 0,
+      "expected": "100% valid seller_id FK"
+    }
+  ]
+}
